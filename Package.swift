@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "IDFlow",
-            url: "https://github.com/myidsdk/idflow-ios-sdk/releases/download/1.0.10/IDFlow.xcframework.zip",
-            checksum: "4334860b55a24a1d71aa0547317c58fe42b23aa277c7312250b9f6dcbaa97247"
+            url: "https://github.com/myidsdk/idflow-ios-sdk/releases/download/1.0.11/IDFlow.xcframework.zip",
+            checksum: "536cb7ba6a892ca82db7da92caf5c3d7c4198dac9698b88d6891daf0124c92d3"
         )
     ]
 )
