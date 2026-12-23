@@ -34,18 +34,24 @@ targets: [
 
 ### CocoaPods
 
+CocoaPods Trunk became read-only on December 2, 2026, so versions from 1.0.11 on are not
+published there. Point CocoaPods at the podspec of the version you need:
+
 ```ruby
-pod 'IDFlow', '~> 1.0.9'
+platform :ios, '14.0'
+
+pod 'IDFlow', :podspec => 'https://raw.githubusercontent.com/myidsdk/idflow-ios-sdk/1.0.11/IDFlow.podspec'
 ```
 
-Versions before 1.0.9 are available through CocoaPods only.
+Versions up to 1.0.10 are still on Trunk (`pod 'IDFlow', '1.0.10'`). Versions before 1.0.9 are available through CocoaPods only.
 
-Use a version from the CocoaPods trunk as shown above. Starting with 1.0.9 the binary is no longer stored in the git repository, so `pod 'IDFlow', :git => '...'` without a version tag will not work.
+Starting with 1.0.9 the binary is no longer stored in the git repository, so `pod 'IDFlow', :git => '...'` will not work; use `:podspec` as above.
 
 ## Releasing
 
 1. Place the new `IDFlow.xcframework` (built with the release version) in the repository root. It is git-ignored.
 2. Run `scripts/prepare-release.sh <version>`. It creates `IDFlow.xcframework.zip` and writes the version and checksum into `Package.swift` and `IDFlow.podspec`.
-3. Follow the steps the script prints: commit, tag, push, create the GitHub Release with the zip attached, verify, then `pod trunk push`.
+3. Follow the steps the script prints: commit, tag, push, create the GitHub Release with the zip attached, then verify SPM and CocoaPods (`:podspec`) integration. Skip `pod trunk push`: Trunk is read-only.
+4. Update the version in the CocoaPods snippet above.
 
 Never replace a release asset after its tag is published — SPM pins the checksum. Publish a new version instead.
